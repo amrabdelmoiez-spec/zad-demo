@@ -485,12 +485,57 @@ bdi{unicode-bidi:isolate}
 .jobcard .acts .btn.ghost{flex:0 0 92px!important}
 .ocard .thumbs img{background:#eef3ec}
 .ocard .acts .btn.red{flex:0 0 92px!important}
+/* ---- Zad v2: own identity + stronger effects ---- */
+:root{--gold:#ff8a1f;--gold2:#ffbf5e;--gold3:#ea5f06;--gsh:0 16px 32px -14px #ff7a1acc}
+.land{background:radial-gradient(90% 55% at 85% 8%,#ff8a1f40 0%,transparent 60%),radial-gradient(120% 70% at 50% 0%,#1c7a50 0%,#0b3a28 45%,#04190f 100%)}
+.land h2 b{background:linear-gradient(90deg,#ffd9a0,#ff8a1f,#ffe6c4);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gl 4s linear infinite}
+@keyframes gl{to{background-position:-200% 0}}
+/* photos everywhere get depth */
+.hero-strip{height:190px}
+.hero-strip img,.banner img{animation:kb2 14s ease-in-out infinite alternate}
+@keyframes kb2{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-2%,-2%)}}
+.banner{height:178px;isolation:isolate}
+.banner:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.catc{position:relative;padding-bottom:0;background:#06251a;border-radius:22px;isolation:isolate}
+.catc img{aspect-ratio:.9;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.catc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,25,15,.92),rgba(4,25,15,.15) 55%,transparent);z-index:1}
+.catc span{position:absolute;bottom:10px;inset-inline:6px;z-index:2;color:#fff;margin:0;text-shadow:0 2px 10px #000c;font-size:13px}
+.catc:active img,.pc:active .im img{transform:scale(1.09)}
+.pc{border-radius:24px;transition:transform .2s,box-shadow .2s}
+.pc:active{transform:scale(.97)}
+.pc .im{overflow:hidden;background:#0d4630;aspect-ratio:1}
+.pc .im img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pc .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 30%,transparent 65%,rgba(0,0,0,.25));pointer-events:none}
+.pc .off{z-index:1;box-shadow:0 6px 14px -6px #e0464b;overflow:hidden}
+.pc .off:after,.banner .bt em:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3s ease-in-out infinite}
+.banner .bt em{position:relative;overflow:hidden}
+.addb{background:linear-gradient(135deg,#14683f,#0d4630);box-shadow:0 10px 20px -12px #0d4630;transition:transform .15s}
+.addb:active{transform:scale(.95)}
+.pdimg{background:#0d4630;height:270px}
+.pdimg img{object-fit:cover;animation:kb 1.2s cubic-bezier(.2,.8,.2,1) both}
+.crow2 img,.arow img.p,.ocard .thumbs img{background:#0d4630}
+.onb .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04190f 0%,transparent 45%)}
+.homehead:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ff8a1f;filter:blur(90px);opacity:.22;bottom:-90px;inset-inline-end:-70px}
+/* entrance motion only when a screen opens, not on every cart tap */
+.fx .pc,.fx .catc,.fx .ocard,.fx .crow2,.fx .arow,.fx .crow,.fx .banner,.fx .hero-strip{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.fx .pgrid2>*:nth-child(2),.fx .cats4>*:nth-child(2),.fx .hscroll>*:nth-child(2){animation-delay:.05s}
+.fx .pgrid2>*:nth-child(3),.fx .cats4>*:nth-child(3),.fx .hscroll>*:nth-child(3){animation-delay:.1s}
+.fx .pgrid2>*:nth-child(4),.fx .cats4>*:nth-child(4),.fx .hscroll>*:nth-child(4){animation-delay:.15s}
+.fx .pgrid2>*:nth-child(5),.fx .cats4>*:nth-child(5){animation-delay:.2s}
+.fx .pgrid2>*:nth-child(6),.fx .cats4>*:nth-child(6){animation-delay:.25s}
+.fx .pgrid2>*:nth-child(n+7){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
+const UPH = {"hero": "1605371924599-2d0365da1ae0", "onb_stock": "1587293852726-70cdb56c2866", "onb_van": "1641199788912-9a7385a35c82", "onb_coins": "1572294832787-f864aa3cff44", "cat_rice": "1723475158232-819e29803f4d", "cat_oil": "1720468750623-39e9a09f5067", "cat_sugar": "1709651808265-977ed7ef78c6", "cat_tea": "1628153792464-21bffac488d4", "cat_dairy": "1683314573422-649a3c6ad784", "cat_canned": "1626607007733-d09228471d9f", "cat_snacks": "1613919113640-25732ec5e61f", "cat_drinks": "1674176508097-463b009c6004", "cat_clean": "1563453392212-326f5e854473", "p_beans": "1605402966404-ec40b9bd5009", "p_biscuit": "1760625142154-0d899eacedb7", "p_cheese": "1589881133595-a3c085cb731d", "p_chips": "1760997707695-f0b5527e5de9", "p_coffee": "1783926014847-748a8074eb38", "p_det": "1624372635310-01d078c05dd9", "p_flour": "1627485937980-221c88ac04f9", "p_ghee": "1741461555296-4e75b7bb8553", "p_honey": "1587049352851-8d4e89133924", "p_juice": "1621506289937-a8e4df240d0b", "p_milk": "1634141510639-d691d86f47be", "p_oil": "1552592074-ea7a91b851b3", "p_pasta": "1598720290281-9f26ae6d6f81", "p_rice": "1643622357625-c013987d90e7", "p_soap": "1600857544200-b2f666a9a2ec", "p_soda": "1603569239784-0a4b159fa3dc", "p_sugar": "1671846534165-dc2e8bf8de87", "p_tea": "1606163017137-888c0177b3dd", "p_tuna": "1593969430155-d2b315c03c6d"};
+const IM = (k, w) => UPH[k] ? `https://images.unsplash.com/photo-${UPH[k]}?auto=format&fit=crop&w=${w || (k === 'hero' || k.startsWith('onb') ? 1200 : 640)}&q=72#${k}` : `ph/${k}.jpg`;
+document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && t.src.includes('unsplash') && !t.dataset.fb) { t.dataset.fb = 1; t.src = 'ph/' + t.src.split('#')[1] + '.jpg'; } }, true);
 /* Zad Wholesale — prototype */
 const $ = s => document.querySelector(s);
 const app = $('#app');
@@ -692,7 +737,7 @@ function landing() {
   <div class="logo-wrap"><img src="img/logo.png" alt=""></div>
   <h2>${T('زاد', 'Zad')} <b>${T('لتجارة الجملة', 'Wholesale')}</b></h2>
   <p class="sub">${T('اطلب بضاعة محلك من مواد غذائية ومنظفات بسعر الجملة، ويوصلك لحد باب المحل.', 'Order groceries and cleaning supplies for your shop at wholesale prices, delivered to your door.')}</p>
-  <div class="hero-strip"><img src="ph/hero.jpg" alt=""><span>${T('أكتر من 3,500 محل بيطلب من زاد', '3,500+ shops order from Zad')}</span></div>
+  <div class="hero-strip"><img src="${IM('hero')}" alt=""><span>${T('أكتر من 3,500 محل بيطلب من زاد', '3,500+ shops order from Zad')}</span></div>
   <div class="roles">
     ${roleBtn('shop', '1f3ea', T('صاحب محل / تاجر', 'Shop owner / retailer'), T('اطلب بالكرتونة، أسعار جملة، آجل ونقاط', 'Order by the carton, wholesale prices, credit and points'))}
     ${roleBtn('driver', '1f69a', T('مندوب التوصيل', 'Delivery driver'), T('استلم الرحلات وسلّم وحصّل', 'Take trips, deliver and collect'))}
@@ -730,7 +775,7 @@ function auth() {
 function onboarding() {
   const i = V.onb || 0, o = ONB[i];
   return `<div class="onb"><button class="skip" data-a="onbdone">${T('تخطي', 'Skip')}</button>
-  <div class="im"><img src="ph/${o.ph}.jpg" alt=""></div>
+  <div class="im"><img src="${IM(o.ph)}" alt=""></div>
   <div class="tx"><div class="dts">${ONB.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
   <h2>${tr(o.t)}</h2><p>${tr(o.d)}</p>
   <button class="btn" data-a="onbnext">${i < 2 ? T('التالي', 'Next') : T('يلا نبدأ', "Let's start")}</button></div></div>`;
@@ -754,7 +799,7 @@ function addCtl(p, big) {
   if (!q) return `<button class="addb" data-a="add" data-id="${p.id}">${S.plus}${T('أضف للسلة', 'Add')}</button>`;
   return `<div class="step ${big ? 'big' : ''}"><button data-a="dec" data-id="${p.id}">−</button><b class="num">${q}</b><button data-a="inc" data-id="${p.id}">+</button></div>`;
 }
-const pcard = (p, h) => `<div class="pc ${h ? 'h' : ''}"><button class="im" data-a="pd" data-id="${p.id}"><img src="ph/${p.ph}.jpg" alt="" loading="lazy">${p.old ? `<span class="off">-${offPct(p)}%</span>` : ''}${!p.stock ? `<span class="off" style="background:#6a786f">${T('نفد', 'Sold out')}</span>` : ''}<span class="fav ${D.favs.includes(p.id) ? 'on' : ''}" data-a="fav" data-id="${p.id}" style="width:32px;height:32px;border-radius:11px">${S.heart}</span></button>
+const pcard = (p, h) => `<div class="pc ${h ? 'h' : ''}"><button class="im" data-a="pd" data-id="${p.id}"><img src="${IM(p.ph)}" alt="" loading="lazy">${p.old ? `<span class="off">-${offPct(p)}%</span>` : ''}${!p.stock ? `<span class="off" style="background:#6a786f">${T('نفد', 'Sold out')}</span>` : ''}<span class="fav ${D.favs.includes(p.id) ? 'on' : ''}" data-a="fav" data-id="${p.id}" style="width:32px;height:32px;border-radius:11px">${S.heart}</span></button>
   <div class="bd"><div class="nm">${tr(p.name)}</div><div class="pk">${T('كرتونة', 'Carton')} · ${bd(p.n)} ${T('قطعة', 'pcs')}</div>
   <div class="pr"><b>${egp(unitPrice(p, D.cart[p.id] || 0))}</b>${p.old ? `<s>${bd(fmt(p.old))}</s>` : ''}</div>
   <div class="un">${T('القطعة', 'Per piece')} ${egp(unitPrice(p, D.cart[p.id] || 0) / p.n)}</div>
@@ -771,14 +816,14 @@ function home() {
    <div data-a="mtab" data-t="acc"><small>${T('نقاطك', 'Your points')}</small><b class="num">${bd(fmt(D.pts))}<em>${ic('1fa99', 'ic-s')}</em></b><small style="margin-top:4px">${T('= خصم', '= discount')} ${egp(D.pts / 10)}</small></div></div>
   </div>
   <div class="search" data-a="mtab" data-t="cats"><span style="color:var(--mut)">${S.search}</span><input placeholder="${T('دوّر على صنف: زيت، سكر، شاي...', 'Search: oil, sugar, tea...')}" readonly data-a="mtab" data-t="cats"><button class="fbtn" data-a="assistant" style="color:var(--gold2)">${S.mic}</button></div>
-  <button class="banner" data-a="offer" data-i="${bi % D.offers.length}"><img src="ph/${o.ph}.jpg" alt=""><div class="bt"><em>${T('عرض', 'Deal')}</em><b>${tr(o.t)}</b><small>${tr(o.s)}</small></div></button>
+  <button class="banner" data-a="offer" data-i="${bi % D.offers.length}"><img src="${IM(o.ph)}" alt=""><div class="bt"><em>${T('عرض', 'Deal')}</em><b>${tr(o.t)}</b><small>${tr(o.s)}</small></div></button>
   <div class="bdots">${D.offers.map((_, i) => `<i class="${i === bi % D.offers.length ? 'on' : ''}"></i>`).join('')}</div>
   <div class="sec"><h3>${T('الأقسام', 'Categories')}</h3><button data-a="mtab" data-t="cats">${T('عرض الكل', 'See all')}</button></div>
-  <div class="cats4">${Object.entries(CATS).slice(0, 6).map(([k, c]) => `<button class="catc" data-a="cat" data-c="${k}"><img src="ph/${c.ph}.jpg" alt=""><span>${tr(c)}</span></button>`).join('')}</div>
+  <div class="cats4">${Object.entries(CATS).slice(0, 6).map(([k, c]) => `<button class="catc" data-a="cat" data-c="${k}"><img src="${IM(c.ph)}" alt=""><span>${tr(c)}</span></button>`).join('')}</div>
   <div class="sec"><div class="deal-h"><h3>${T('عروض النهارده', "Today's deals")}</h3>${ic('1f525', 'ic-s')}</div><span class="cd" id="cd"><b>05</b><b>42</b><b>18</b></span></div>
   <div class="hscroll">${deals.map(p => pcard(p, 1)).join('')}</div>
   ${last ? `<div class="sec"><h3>${T('اطلب تاني بسرعة', 'Quick reorder')}</h3></div>
-  <div class="ocard" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${T('طلب', 'Order')} ${bd(last.id)}</b><div class="thumbs">${last.items.map(([id]) => `<img src="ph/${prod(id).ph}.jpg" alt="">`).join('')}</div></div><button class="btn sm navy" data-a="reorder" data-id="${last.id}">${S.repeat}${T('كرره', 'Reorder')}</button></div>` : ''}
+  <div class="ocard" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${T('طلب', 'Order')} ${bd(last.id)}</b><div class="thumbs">${last.items.map(([id]) => `<img src="${IM(prod(id).ph)}" alt="">`).join('')}</div></div><button class="btn sm navy" data-a="reorder" data-id="${last.id}">${S.repeat}${T('كرره', 'Reorder')}</button></div>` : ''}
   <div class="sec"><h3>${T('الأكثر طلباً', 'Best sellers')}</h3></div>
   <div class="pgrid2">${hot.map(p => pcard(p)).join('')}</div>
   </div><button class="fab" data-a="assistant">${ic('1f916')}</button>`;
@@ -799,7 +844,7 @@ function cats() {
 function pdSheet(id) {
   const p = prod(id); const q = D.cart[p.id] || 0; const tiers = [[1, p.price], ...p.t];
   const cur = tiers.filter(([m]) => (q || 1) >= m).pop()[0];
-  const body = `<div class="pdimg"><img src="ph/${p.ph}.jpg" alt="">${p.old ? `<span class="badge" style="background:var(--bad);color:#fff;box-shadow:none">${bd('-' + offPct(p) + '%')}</span>` : ''}</div>
+  const body = `<div class="pdimg"><img src="${IM(p.ph)}" alt="">${p.old ? `<span class="badge" style="background:var(--bad);color:#fff;box-shadow:none">${bd('-' + offPct(p) + '%')}</span>` : ''}</div>
    <div class="between" style="margin-top:12px"><div><h3 style="font-size:18px;font-weight:800">${tr(p.name)}</h3><small style="color:var(--mut);font-weight:700">${tr(CATS[p.cat])} · ${T('كرتونة', 'Carton')} ${bd(p.n)} ${T('قطعة', 'pcs')}</small></div><span class="fav ${D.favs.includes(p.id) ? 'on' : ''}" data-a="fav" data-id="${p.id}" style="position:static">${S.heart}</span></div>
    <div class="row" style="margin-top:8px"><span class="dprice">${egp(unitPrice(p, q || 1))}</span>${p.old ? `<s style="color:#9aa59e">${bd(fmt(p.old))}</s>` : ''}<span class="tag ok" style="margin-inline-start:auto">${p.stock ? T('متوفر', 'In stock') + ' ' + bd(p.stock) : T('نفد', 'Sold out')}</span></div>
    <div class="box"><h4>${T('كل ما تزود الكمية السعر يقل', 'Order more, pay less')}</h4><div class="tiers">${tiers.map(([m, v]) => `<div class="${m === cur ? 'on' : ''}"><small>${m === 1 ? T('من كرتونة', 'From 1') : T('من', 'From') + ' ' + bd(m)}</small><b>${bd(fmt(v))}</b></div>`).join('')}</div>
@@ -816,7 +861,7 @@ function cart() {
   const total = sub + fee - disc - ptsd;
   return `<div class="scroll">${topbar(T('السلة', 'Cart'), { right: `<button class="ibtn" data-a="clearcart">${ic('1f5d1', 'ic-s')}</button>` })}
   <div class="minbar"><p>${sub < st.min ? T('فاضل', 'Add') + ' <b>' + egp(st.min - sub) + '</b> ' + T('للحد الأدنى للطلب', 'to reach the minimum order') : sub < st.free ? T('فاضل', 'Add') + ' <b>' + egp(st.free - sub) + '</b> ' + T('وتاخد التوصيل مجاني', 'for free delivery') : ic('1f389', 'ic-s') + ' ' + T('مبروك! التوصيل مجاني', 'Free delivery unlocked!')}</p><div class="prog"><i style="width:${Math.min(100, sub / st.free * 100)}%"></i></div></div>
-  ${ids.map(id => { const p = prod(id), q = D.cart[id]; return `<div class="crow2"><img src="ph/${p.ph}.jpg" alt="" data-a="pd" data-id="${id}"><div class="mid"><b>${tr(p.name)}</b><small>${egp(unitPrice(p, q))} / ${T('كرتونة', 'carton')}</small>${unitPrice(p, q) < p.price ? `<div class="badge2" style="margin-top:3px">${ic('1f3f7', 'ic-s')}${T('سعر الكمية', 'Bulk price')}</div>` : ''}<div style="font-weight:800;color:var(--navy);margin-top:2px">${egp(lineTotal(id, q))}</div></div>${addCtl(p)}</div>`; }).join('')}
+  ${ids.map(id => { const p = prod(id), q = D.cart[id]; return `<div class="crow2"><img src="${IM(p.ph)}" alt="" data-a="pd" data-id="${id}"><div class="mid"><b>${tr(p.name)}</b><small>${egp(unitPrice(p, q))} / ${T('كرتونة', 'carton')}</small>${unitPrice(p, q) < p.price ? `<div class="badge2" style="margin-top:3px">${ic('1f3f7', 'ic-s')}${T('سعر الكمية', 'Bulk price')}</div>` : ''}<div style="font-weight:800;color:var(--navy);margin-top:2px">${egp(lineTotal(id, q))}</div></div>${addCtl(p)}</div>`; }).join('')}
   <div class="pad"><div class="box" style="margin-top:4px"><h4>${T('كوبون الخصم', 'Coupon')}</h4>${V.coupon ? `<div class="between"><span class="tag ok">${ic('1f3f7', 'ic-s')} ${bd(V.coupon)}</span><button class="link" data-a="rmcoupon">${T('إزالة', 'Remove')}</button></div>` : `<div class="row"><div class="inp" style="flex:1;height:46px"><input id="cpn" dir="ltr" placeholder="ZAD50"></div><button class="btn sm navy" data-a="coupon">${T('تطبيق', 'Apply')}</button></div>`}
    <div class="check ${V.usePts ? 'on' : ''}" data-a="usepts"><i></i><span>${T('استخدم نقاطي', 'Use my points')} (${bd(fmt(D.pts))}) ${T('= خصم لحد', '= up to')} ${egp(Math.min(D.pts / 10, 500))}</span></div></div>
   <div class="box"><div class="sumrow"><span>${T('إجمالي الأصناف', 'Subtotal')}</span><span>${egp(sub)}</span></div>
@@ -856,7 +901,7 @@ function orders() {
 }
 const ocard = o => `<button class="ocard" data-a="openorder" data-id="${o.id}"><div class="between"><b>${bd(o.id)}</b>${stTag(o.st)}</div>
   <small style="color:var(--mut);font-weight:700">${ago(o.at)} · ${bd(o.items.reduce((a, x) => a + x[1], 0))} ${T('كرتونة', 'cartons')} · ${payName(o.pay)}</small>
-  <div class="between" style="margin-top:6px"><div class="thumbs">${o.items.slice(0, 3).map(([id]) => `<img src="ph/${prod(id).ph}.jpg" alt="">`).join('')}${o.items.length > 3 ? `<span>${bd('+' + (o.items.length - 3))}</span>` : ''}</div><b style="color:var(--navy);font-size:16px">${egp(orderTotal(o))}</b></div></button>`;
+  <div class="between" style="margin-top:6px"><div class="thumbs">${o.items.slice(0, 3).map(([id]) => `<img src="${IM(prod(id).ph)}" alt="">`).join('')}${o.items.length > 3 ? `<span>${bd('+' + (o.items.length - 3))}</span>` : ''}</div><b style="color:var(--navy);font-size:16px">${egp(orderTotal(o))}</b></div></button>`;
 function mapSVG() {
   return `<svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice"><rect width="100" height="60" fill="#e7efe4"/>
   <path d="M0 18h100M0 42h100M24 0v60M62 0v60M84 0v60" stroke="#fff" stroke-width="3.2"/><path d="M0 30h100M44 0v60" stroke="#fff" stroke-width="1.6"/>
@@ -924,7 +969,7 @@ function botReply(q) {
 function assistant() {
   const A = V.asst || (V.asst = [{ me: 0, t: T('أهلاً يا محمود 👋 أنا مساعد زاد. اكتبلي أو قولي طلبك بالكلام، وأنا أجهزهولك في السلة.', "Hi Mahmoud 👋 I'm Zad's assistant. Type or say your order and I'll put it in your cart.") }]);
   return `<div class="auth" style="background:var(--bg)">${topbar(T('المساعد الذكي', 'Smart assistant'), { back: 'back', right: `<button class="ibtn" data-a="gocart">${S.cart}</button>` })}
-  <div class="msgs" id="msgs">${A.map(m => `<div class="bub ${m.me ? 'me' : 'them'}">${m.t}${m.items ? m.items.map(([id, n]) => { const p = prod(id); return `<div class="mini"><img src="ph/${p.ph}.jpg" alt=""><div style="flex:1"><b>${tr(p.name)}</b><br><small>${bd(n)} ${T('كرتونة', 'cartons')} · ${egp(lineTotal(id, n))}</small></div>${p.stock ? ic('2705', 'ic-s') : `<span class="tag bad">${T('نفد', 'Out')}</span>`}</div>`; }).join('') : ''}${m.cta ? `<button class="btn sm" style="margin-top:8px;width:100%" data-a="gocart">${T('روح للسلة', 'Go to cart')}</button>` : ''}</div>`).join('')}${V.typing ? '<div class="bub them typing"><i></i><i></i><i></i></div>' : ''}</div>
+  <div class="msgs" id="msgs">${A.map(m => `<div class="bub ${m.me ? 'me' : 'them'}">${m.t}${m.items ? m.items.map(([id, n]) => { const p = prod(id); return `<div class="mini"><img src="${IM(p.ph)}" alt=""><div style="flex:1"><b>${tr(p.name)}</b><br><small>${bd(n)} ${T('كرتونة', 'cartons')} · ${egp(lineTotal(id, n))}</small></div>${p.stock ? ic('2705', 'ic-s') : `<span class="tag bad">${T('نفد', 'Out')}</span>`}</div>`; }).join('') : ''}${m.cta ? `<button class="btn sm" style="margin-top:8px;width:100%" data-a="gocart">${T('روح للسلة', 'Go to cart')}</button>` : ''}</div>`).join('')}${V.typing ? '<div class="bub them typing"><i></i><i></i><i></i></div>' : ''}</div>
   <div class="composer" style="flex-direction:column"><div class="sugg">${[T('5 كراتين زيت و10 سكر', '5 oil and 10 sugar'), T('عايز 3 شاي و2 تونة', '3 tea and 2 tuna'), T('إيه العروض؟', 'Any deals?'), T('رصيدي الآجل كام؟', 'My credit?'), T('طلبي فين؟', 'Where is my order?')].map(x => `<button data-a="asugg" data-q="${x}">${x}</button>`).join('')}</div>
   <div class="row"><div class="inp"><input id="msg" placeholder="${T('اكتب طلبك...', 'Type your order...')}"><span style="color:var(--mut)">${S.mic}</span></div><button class="send" data-a="asend">${S.send}</button></div></div></div>`;
 }
@@ -980,7 +1025,7 @@ function ahome() {
   <div class="chart"><b>${T('المبيعات حسب القسم', 'Sales by category')}</b><div class="donut" style="margin-top:10px"><svg viewBox="0 0 42 42">${donut([[28, '#14a35a'], [22, '#ffb020'], [18, '#2b7de9'], [14, '#c8102e'], [18, '#9db7a7']])}</svg><div class="leg">${[[T('زيوت وسمن', 'Oils'), '#14a35a', 28], [T('سكر ودقيق', 'Sugar & flour'), '#ffb020', 22], [T('أرز ومكرونة', 'Rice & pasta'), '#2b7de9', 18], [T('شاي وبن', 'Tea & coffee'), '#c8102e', 14], [T('باقي الأقسام', 'Others'), '#9db7a7', 18]].map(([t, c, v]) => `<span><i style="background:${c}"></i>${t} ${bd(v + '%')}</span>`).join('')}</div></div></div>
   <div class="sec"><h3>${T('محتاج انتباهك', 'Needs attention')}</h3></div>
   ${pend.length ? `<button class="crow" data-a="mtab" data-t="acust">${ic('1f3ea', 'ic-l')}<div class="mid"><b>${bd(pend.length)} ${T('محلات جديدة مستنية الموافقة', 'new shops awaiting approval')}</b><small>${pend.map(s => tr(s.name)).join('، ')}</small></div>${S.chev}</button>` : ''}
-  ${low.map(p => `<button class="crow" data-a="editp" data-id="${p.id}"><img src="ph/${p.ph}.jpg" style="width:50px;height:50px;border-radius:14px;object-fit:cover" alt=""><div class="mid"><b>${tr(p.name)}</b><small>${p.stock ? T('فاضل', 'Only') + ' ' + bd(p.stock) + ' ' + T('كرتونة', 'cartons left') : T('نفد من المخزن', 'Out of stock')}</small></div><span class="tag ${p.stock ? 'warn' : 'bad'}">${T('مخزون', 'Stock')}</span></button>`).join('')}
+  ${low.map(p => `<button class="crow" data-a="editp" data-id="${p.id}"><img src="${IM(p.ph)}" style="width:50px;height:50px;border-radius:14px;object-fit:cover" alt=""><div class="mid"><b>${tr(p.name)}</b><small>${p.stock ? T('فاضل', 'Only') + ' ' + bd(p.stock) + ' ' + T('كرتونة', 'cartons left') : T('نفد من المخزن', 'Out of stock')}</small></div><span class="tag ${p.stock ? 'warn' : 'bad'}">${T('مخزون', 'Stock')}</span></button>`).join('')}
   </div>`;
 }
 function donut(parts) { let off = 25, out = '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef3ec" stroke-width="6"/>'; parts.forEach(([v, c]) => { out += `<circle cx="21" cy="21" r="15.9" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${v} ${100 - v}" stroke-dashoffset="${off}"/>`; off -= v; }); return out; }
@@ -996,7 +1041,7 @@ function aprod() {
   const q = (V.pq || '').toLowerCase(); const l = D.products.filter(p => !q || (p.name.ar + p.name.en).toLowerCase().includes(q));
   return `<div class="scroll">${topbar(T('المنتجات والمخزون', 'Products & stock'), { right: `<button class="ibtn" data-a="newp" style="background:var(--gold)">${S.plus}</button>` })}
   <div class="search" style="margin:0 18px 12px"><span style="color:var(--mut)">${S.search}</span><input id="pq" value="${V.pq || ''}" placeholder="${T('ابحث في المنتجات', 'Search products')}"></div>
-  ${l.map(p => `<div class="arow"><img class="p" src="ph/${p.ph}.jpg" alt=""><div class="mid"><b>${tr(p.name)}</b><small>${egp(p.price)} · ${T('مخزون', 'Stock')} ${bd(p.stock)}</small><div class="stock"><i class="${!p.stock ? 'out' : p.stock < 30 ? 'low' : ''}" style="width:${Math.min(100, p.stock / 10)}%"></i></div></div><button class="ibtn" data-a="editp" data-id="${p.id}">${S.edit}</button></div>`).join('')}</div>`;
+  ${l.map(p => `<div class="arow"><img class="p" src="${IM(p.ph)}" alt=""><div class="mid"><b>${tr(p.name)}</b><small>${egp(p.price)} · ${T('مخزون', 'Stock')} ${bd(p.stock)}</small><div class="stock"><i class="${!p.stock ? 'out' : p.stock < 30 ? 'low' : ''}" style="width:${Math.min(100, p.stock / 10)}%"></i></div></div><button class="ibtn" data-a="editp" data-id="${p.id}">${S.edit}</button></div>`).join('')}</div>`;
 }
 function acust() {
   const f = V.acf || 'active'; const l = D.shops.filter(s => s.status === f);
@@ -1013,7 +1058,7 @@ function amore() {
   <div class="sec" style="padding-top:4px"><h3>${T('الكوبونات', 'Coupons')}</h3><button data-a="newcoupon">${T('+ كوبون جديد', '+ New coupon')}</button></div>
   ${D.coupons.map((c, i) => `<div class="urow">${ic('1f3f7', 'ic-l')}<div style="flex:1"><b>${bd(c.code)}</b><br><small style="color:var(--mut)">${c.pct ? bd(c.pct + '%') : egp(c.off)} · ${T('من', 'min')} ${egp(c.min)} · ${T('استخدم', 'used')} ${bd(c.used)}</small></div><button class="tgl ${c.on ? 'on' : ''}" data-a="tcoupon" data-i="${i}"></button></div>`).join('')}
   <div class="sec"><h3>${T('البانرات والعروض', 'Banners & deals')}</h3><button data-a="newoffer">${T('+ عرض', '+ Deal')}</button></div>
-  <div class="hscroll">${D.offers.map(o => `<div class="feat" style="width:230px"><div class="ph" style="height:110px"><img src="ph/${o.ph}.jpg" alt=""></div><div class="bd" style="padding:10px 12px"><b style="font-size:13px">${tr(o.t)}</b><br><small style="color:var(--mut)">${tr(o.s)}</small></div></div>`).join('')}</div>
+  <div class="hscroll">${D.offers.map(o => `<div class="feat" style="width:230px"><div class="ph" style="height:110px"><img src="${IM(o.ph)}" alt=""></div><div class="bd" style="padding:10px 12px"><b style="font-size:13px">${tr(o.t)}</b><br><small style="color:var(--mut)">${tr(o.s)}</small></div></div>`).join('')}</div>
   <div class="sec"><h3>${T('المناديب', 'Drivers')}</h3></div>
   ${D.drivers.map(d => `<div class="urow"><div class="ava navy">${initials(d.name)}</div><div style="flex:1"><b>${tr(d.name)}</b><br><small style="color:var(--mut)">${tr(d.van)} · ${ic('2b50', 'ic-s')}${bd(d.rate)}</small></div><span class="tag ${d.online ? 'ok' : 'gray'}">${d.online ? T('أونلاين', 'Online') : T('أوفلاين', 'Offline')}</span></div>`).join('')}
   <div class="sec"><h3>${T('إعدادات التوصيل', 'Delivery settings')}</h3></div>
@@ -1056,7 +1101,7 @@ let tick;
 function render(keep) {
   const sc = $('.scroll'), y = keep && sc ? sc.scrollTop : 0;
   document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
-  app.innerHTML = screen(); keepV();
+  app.innerHTML = screen(); app.classList.toggle('fx', !keep); keepV();
   const s2 = $('.scroll'); if (s2 && keep) s2.scrollTop = y;
   const m = $('#msgs'); if (m) m.scrollTop = m.scrollHeight;
   document.querySelectorAll('[data-ring]').forEach(c => requestAnimationFrame(() => setTimeout(() => c.style.strokeDashoffset = c.dataset.ring, 60)));
@@ -1064,7 +1109,7 @@ function render(keep) {
   const cd = $('#cd'); if (cd) { let t = 5 * 3600 + 42 * 60 + 18; tick = setInterval(() => { t--; const b = cd.querySelectorAll('b'); if (!b.length) return clearInterval(tick); b[0].textContent = String(Math.floor(t / 3600)).padStart(2, '0'); b[1].textContent = String(Math.floor(t / 60) % 60).padStart(2, '0'); b[2].textContent = String(t % 60).padStart(2, '0'); }, 1000); }
   if (V.scr === 'order' && $('#van')) { let i = 0; tick = setInterval(() => { const v = $('#van'); if (!v) return clearInterval(tick); i = Math.min(i + 1, ROUTE.length - 2); v.style.left = ROUTE[i][0] + '%'; v.style.top = ROUTE[i][1] / 60 * 100 + '%'; }, 1500); }
   if (V.tab === 'dhome' && V.scr === 'main' && D.job.state === 'offer' && drv('d1').online) { let n = 30; tick = setInterval(() => { const e = $('#cdn'), c = $('#cdc'); if (!e) return clearInterval(tick); n = n <= 0 ? 30 : n - 1; e.textContent = n; c.style.strokeDashoffset = 94.2 * (1 - n / 30); }, 1000); }
-  if (V.scr === 'main' && V.tab === 'home') { clearInterval(window._bt); window._bt = setInterval(() => { if (V.tab !== 'home' || V.scr !== 'main' || $('.sheet')) return; V.bi = (V.bi || 0) + 1; const b = $('.banner'); if (!b) return; const o = D.offers[V.bi % D.offers.length]; b.dataset.i = V.bi % D.offers.length; b.querySelector('img').src = `ph/${o.ph}.jpg`; b.querySelector('b').textContent = tr(o.t); b.querySelector('small').textContent = tr(o.s); document.querySelectorAll('.bdots i').forEach((d, k) => d.classList.toggle('on', k === V.bi % D.offers.length)); }, 4000); }
+  if (V.scr === 'main' && V.tab === 'home') { clearInterval(window._bt); window._bt = setInterval(() => { if (V.tab !== 'home' || V.scr !== 'main' || $('.sheet')) return; V.bi = (V.bi || 0) + 1; const b = $('.banner'); if (!b) return; const o = D.offers[V.bi % D.offers.length]; b.dataset.i = V.bi % D.offers.length; b.querySelector('img').src = `${IM(o.ph)}`; b.querySelector('b').textContent = tr(o.t); b.querySelector('small').textContent = tr(o.s); document.querySelectorAll('.bdots i').forEach((d, k) => d.classList.toggle('on', k === V.bi % D.offers.length)); }, 4000); }
   const q = $('#q'); if (q) q.addEventListener('input', e => { V.q = e.target.value; clearTimeout(q._t); q._t = setTimeout(() => { render(true); const n = $('#q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 350); });
   const pq = $('#pq'); if (pq) pq.addEventListener('input', e => { V.pq = e.target.value; clearTimeout(pq._t); pq._t = setTimeout(() => { render(true); const n = $('#pq'); n.focus(); }, 350); });
   const mi = $('#msg'); if (mi) mi.addEventListener('keydown', e => { if (e.key === 'Enter') act('asend', {}); });
@@ -1164,7 +1209,7 @@ function act(a, ds, el) {
     case 'assign': return sheet(T('اختار المندوب', 'Choose driver'), D.drivers.map(d => `<button class="paym" data-a="doassign" data-o="${ds.id}" data-d="${d.id}"><div class="ava navy" style="width:42px;height:42px;border-radius:14px">${initials(d.name)}</div><div class="mid"><b>${tr(d.name)}</b><small>${tr(d.van)}</small></div><span class="tag ${d.online ? 'ok' : 'gray'}">${d.online ? T('متاح', 'Available') : T('أوفلاين', 'Offline')}</span></button>`).join(''));
     case 'doassign': { const o = D.orders.find(x => x.id === ds.o); o.drv = ds.d; save(); close(true); render(true); return toast(T('اتعيّن', 'Assigned') + ' ' + tr(drv(ds.d).name), '1f69a'); }
     case 'editp': case 'newp': { const p = a === 'editp' ? prod(ds.id) : null; V.ep = ds.id || null;
-      return sheet(p ? T('تعديل الصنف', 'Edit product') : T('صنف جديد', 'New product'), `${p ? `<div class="pdimg" style="height:150px"><img src="ph/${p.ph}.jpg" alt=""></div>` : `<div class="pgrid"><button class="up">${ic('1f4f8')}<br>${T('صورة', 'Photo')}</button></div>`}
+      return sheet(p ? T('تعديل الصنف', 'Edit product') : T('صنف جديد', 'New product'), `${p ? `<div class="pdimg" style="height:150px"><img src="${IM(p.ph)}" alt=""></div>` : `<div class="pgrid"><button class="up">${ic('1f4f8')}<br>${T('صورة', 'Photo')}</button></div>`}
        <div class="fld"><label>${T('اسم الصنف', 'Name')}</label><div class="inp"><input value="${p ? tr(p.name) : ''}"></div></div>
        <div class="row"><div class="fld" style="flex:1"><label>${T('سعر الكرتونة', 'Carton price')}</label><div class="inp"><input id="ep_price" inputmode="numeric" dir="ltr" value="${p ? p.price : ''}"></div></div><div class="fld" style="flex:1"><label>${T('المخزون', 'Stock')}</label><div class="inp"><input id="ep_stock" inputmode="numeric" dir="ltr" value="${p ? p.stock : ''}"></div></div></div>
        <div class="fld"><label>${T('أسعار الكميات', 'Bulk tiers')}</label><div class="tiers">${(p ? p.t : [[5, 0], [10, 0]]).map(([m, v]) => `<div><small>${T('من', 'From')} ${bd(m)}</small><b>${bd(v ? fmt(v) : '—')}</b></div>`).join('')}<div><small>${T('إضافة', 'Add')}</small><b>+</b></div></div></div>
